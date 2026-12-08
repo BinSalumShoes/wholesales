@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WholesalePro ERP — Wholesale &amp; Inventory Management System</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .meta-item strong {
+      color: var(--primary-dark);
+    }
+
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .api-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .api-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input[type="url"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span>WholesalePro ERP</span>
+        <span class="brand-badge">TZ &amp; ZNZ</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#modules">Modules</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#api-link">Backend API</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="pill">GitHub Pages Portal · Phases 1–9 Ready</div>
+      <h1>Wholesale &amp; Inventory Management System</h1>
+      <p>
+        Built for wholesalers, distributors, and hybrid wholesale/retail operations across Tanzania and Zanzibar,
+        featuring multi-branch &amp; multi-warehouse control, weighted average costing, sales &amp; purchase ledgers,
+        expenses, party statements, financial reports, and immutable audit logs.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-item"><strong>Currency:</strong> Tanzanian Shillings (TZS)</div>
+        <div class="meta-item"><strong>Timezone:</strong> Africa/Dar_es_Salaam</div>
+        <div class="meta-item"><strong>Isolation:</strong> Multi-Tenant Business Scoped</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="container">
+      <h2 class="section-title">Core ERP Modules</h2>
+      <p class="section-sub">Structured end-to-end workflows from stock intake to financial reporting and security.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">Inventory &amp; WAC</div>
+          <h3>Stock &amp; Warehouse Control</h3>
+          <p>Products, categories, units, weighted average costing (WAC), permanent stock movement ledger, transfers, and adjustments.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Sales &amp; Purchases</div>
+          <h3>Invoices, POs &amp; Credit</h3>
+          <p>Wholesale and retail pricing tiers, cash/bank/mobile money payments, credit tracking, returns, voids, and goods receiving.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Finance &amp; Reports</div>
+          <h3>Expenses &amp; Profit &amp; Loss</h3>
+          <p>11 standard expense categories, approval workflows, receipt attachments, customer/supplier statements, and CSV/printable reports.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Governance</div>
+          <h3>8 Roles &amp; Immutable Audit</h3>
+          <p>Configurable module permissions across 8 user roles, strict business data isolation, and non-deletable audit logs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <h2 class="section-title">Technology Stack</h2>
+      <p class="section-sub">Separation of static frontend hosting on GitHub Pages and transactional API services.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">Frontend</div>
+          <h3>Next.js · React · TypeScript</h3>
+          <p>App Router pages and Tailwind CSS interfaces designed for fast operations and clear reporting.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Backend API</div>
+          <h3>Python · Django · DRF · JWT</h3>
+          <p>Transactional business logic, role permissions, statements, and reporting endpoints.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Database &amp; Ops</div>
+          <h3>PostgreSQL · Docker · Git</h3>
+          <p>Relational data integrity, atomic stock updates, and environment-driven deployment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api-link">
+    <div class="container">
+      <div class="api-box">
+        <h2 class="section-title">Connect Live Backend API Endpoint</h2>
+        <p class="section-sub" style="margin-bottom: 0;">
+          GitHub Pages hosts static files. Save your hosted Django API base URL below (for example,
+          <code>https://your-api-domain.example.com/api/v1</code>) for your frontend environment reference.
+        </p>
+        <div class="api-controls">
+          <input
+            id="apiUrlInput"
+            type="url"
+            placeholder="https://your-backend-url/api/v1"
+            aria-label="Backend API URL"
+          />
+          <button id="saveApiBtn" type="button">Save Endpoint</button>
+        </div>
+        <p id="apiStatus" class="status-msg">No custom API endpoint saved yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>WholesalePro ERP · BinSalum Shoes Portal</span>
+      <span id="clockText">Africa/Dar_es_Salaam</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "wholesalepro_api_url";
+      const input = document.getElementById("apiUrlInput");
+      const btn = document.getElementById("saveApiBtn");
+      const status = document.getElementById("apiStatus");
+      const clock = document.getElementById("clockText");
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        input.value = saved;
+        status.textContent = "Saved API URL: " + saved;
+      }
+
+      btn.addEventListener("click", function () {
+        const val = input.value.trim();
+        if (!val) {
+          localStorage.removeItem(STORAGE_KEY);
+          status.textContent = "Cleared saved API endpoint.";
+          return;
+        }
+        try {
+          const parsed = new URL(val);
+          localStorage.setItem(STORAGE_KEY, parsed.toString().replace(/\/$/, ""));
+          status.textContent = "Saved API URL: " + localStorage.getItem(STORAGE_KEY);
+        } catch (_err) {
+          status.textContent = "Please enter a valid URL starting with http:// or https://.";
+        }
+      });
+
+      function updateClock() {
+        try {
+          const now = new Date().toLocaleString("en-GB", {
+            timeZone: "Africa/Dar_es_Salaam",
+            dateStyle: "medium",
+            timeStyle: "medium"
+          });
+          clock.textContent = "Dar es Salaam Time (EAT): " + now;
+        } catch (_err) {
+          clock.textContent = "Timezone: Africa/Dar_es_Salaam";
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+  </script>
+</body>
+</html>
