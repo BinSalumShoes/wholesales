@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WholesalePro ERP — Wholesale &amp; Inventory Management System</title>
+  <title>WholesalePro ERP — Interactive Portal</title>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --primary: #1d4ed8;
+      --primary-hover: #1e40af;
       --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
       --text: #0f172a;
@@ -16,6 +17,10 @@
       --border: #e2e8f0;
       --success: #047857;
       --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
     }
 
     * {
@@ -28,390 +33,1261 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
+    /* Top Navigation */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
-    .nav {
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      min-height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--primary-dark);
-      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
     }
 
-    .brand-badge {
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
-      border-bottom: 1px solid var(--border);
-      padding: 56px 0;
-    }
-
-    .pill {
-      display: inline-block;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #a7f3d0;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 14px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
-
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .meta-item {
+    .btn-outline {
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
       color: var(--text);
+      border-color: var(--border);
     }
 
-    .meta-item strong {
+    .btn-outline:hover {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
       color: var(--primary-dark);
     }
 
-    section {
-      padding: 48px 0;
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #dbeafe;
     }
 
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--text);
+    .btn-soft:hover {
+      background: #dbeafe;
     }
 
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 24px;
+    /* Hero & KPI Strip */
+    .hero {
+      padding: 28px 0 18px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
+    .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
-    .card-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
+    .hero-card h1 {
+      font-size: clamp(1.4rem, 3vw, 1.95rem);
+      font-weight: 800;
       color: var(--text);
+      margin-bottom: 4px;
     }
 
-    .card p {
-      font-size: 0.9rem;
+    .hero-card p {
       color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .api-box {
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 22px;
+      padding: 15px 16px;
+      text-align: left;
+      width: 100%;
     }
 
-    .api-controls {
+    .kpi:hover {
+      border-color: #93c5fd;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--success);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Module Navigation Tabs */
+    .tabs-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 10px;
+      scrollbar-width: thin;
     }
 
-    input[type="url"] {
-      flex: 1;
-      min-width: 240px;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.92rem;
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
 
-    button {
+    .tab-btn.active {
       background: var(--primary);
       color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
+      border-color: var(--primary);
     }
 
-    button:hover {
-      background: var(--primary-dark);
+    /* Workspace Panel */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 32px;
     }
 
-    .status-msg {
-      margin-top: 12px;
-      font-size: 0.88rem;
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .panel-head p {
+      font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .sub-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .form-row {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .right {
+      text-align: right;
+    }
+
+    .pill-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .st-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .st-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .st-bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    /* Modal Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 24px 0;
-      margin-top: 24px;
-      font-size: 0.88rem;
+      padding: 18px 0;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .footer-inner {
+    .footer-flex {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a class="brand" href="./">
+    <div class="container nav-wrap">
+      <button type="button" class="brand" onclick="switchTab('overview')">
         <span>WholesalePro ERP</span>
-        <span class="brand-badge">TZ &amp; ZNZ</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#modules">Modules</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#api-link">Backend API</a>
-      </nav>
+        <span class="badge" id="modeBadge">Demo Mode</span>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="btn-soft" onclick="openModal('apiModal')">API &amp; Login</button>
+        <button type="button" class="btn-outline" onclick="openModal('helpModal')">How To Use</button>
+        <button type="button" class="btn-primary" onclick="switchTab('sales')">+ New Sale</button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="pill">GitHub Pages Portal · Phases 1–9 Ready</div>
-      <h1>Wholesale &amp; Inventory Management System</h1>
-      <p>
-        Built for wholesalers, distributors, and hybrid wholesale/retail operations across Tanzania and Zanzibar,
-        featuring multi-branch &amp; multi-warehouse control, weighted average costing, sales &amp; purchase ledgers,
-        expenses, party statements, financial reports, and immutable audit logs.
+      <div class="hero-card">
+        <div>
+          <h1>Wholesale &amp; Inventory Control</h1>
+          <p>Click any module tab or KPI card below to test sales, stock, purchases, expenses, parties, reports, and security.</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn-outline" onclick="resetDemoData()">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <button type="button" class="kpi" onclick="switchTab('sales')">
+          <div class="kpi-label">Gross Sales (TZS)</div>
+          <div class="kpi-val" id="kpiSales">TZS 0.00</div>
+          <div class="kpi-sub">Click to open Sales &amp; Invoices</div>
+        </button>
+
+        <button type="button" class="kpi" onclick="switchTab('inventory')">
+          <div class="kpi-label">Stock Value @ WAC</div>
+          <div class="kpi-val" id="kpiStock">TZS 0.00</div>
+          <div class="kpi-sub" id="kpiLowStock">0 low-stock items</div>
+        </button>
+
+        <button type="button" class="kpi" onclick="switchTab('expenses')">
+          <div class="kpi-label">Approved Expenses</div>
+          <div class="kpi-val" id="kpiExpenses">TZS 0.00</div>
+          <div class="kpi-sub">Click to manage expenses</div>
+        </button>
+
+        <button type="button" class="kpi" onclick="switchTab('reports')">
+          <div class="kpi-label">Estimated Net Profit</div>
+          <div class="kpi-val" id="kpiNet">TZS 0.00</div>
+          <div class="kpi-sub">Click for P&amp;L breakdown</div>
+        </button>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="ERP Modules">
+        <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button type="button" class="tab-btn" data-tab="inventory" onclick="switchTab('inventory')">Inventory &amp; WAC</button>
+        <button type="button" class="tab-btn" data-tab="sales" onclick="switchTab('sales')">Sales &amp; Credit</button>
+        <button type="button" class="tab-btn" data-tab="purchases" onclick="switchTab('purchases')">Purchases</button>
+        <button type="button" class="tab-btn" data-tab="expenses" onclick="switchTab('expenses')">Expenses</button>
+        <button type="button" class="tab-btn" data-tab="parties" onclick="switchTab('parties')">Customers &amp; Suppliers</button>
+        <button type="button" class="tab-btn" data-tab="reports" onclick="switchTab('reports')">Reports &amp; P&amp;L</button>
+        <button type="button" class="tab-btn" data-tab="security" onclick="switchTab('security')">Security &amp; Audit</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="feedbackAlert" class="alert"></div>
+    <section class="workspace" id="workspace"></section>
+  </main>
+
+  <!-- API & JWT Login Modal -->
+  <div class="modal-backdrop" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="apiModalTitle">Backend API &amp; Session Settings</h3>
+        <button type="button" class="btn-outline" onclick="closeModal()">Close</button>
+      </div>
+      <div class="form-row">
+        <label for="apiBaseInput">Django REST API Base URL</label>
+        <input id="apiBaseInput" type="url" placeholder="https://your-backend-domain/api/v1" />
+      </div>
+      <div class="form-row">
+        <label for="loginEmailInput">User Email (for live JWT login)</label>
+        <input id="loginEmailInput" type="email" placeholder="admin@business.co.tz" />
+      </div>
+      <div class="form-row">
+        <label for="loginPassInput">Password</label>
+        <input id="loginPassInput" type="password" placeholder="••••••••••" />
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-primary" onclick="saveApiSettings()">Save Endpoint</button>
+        <button type="button" class="btn-soft" onclick="attemptLiveLogin()">Sign In (JWT)</button>
+        <button type="button" class="btn-outline" onclick="enableDemoMode()">Use Demo Mode</button>
+      </div>
+      <p id="apiModalStatus" style="margin-top: 10px; font-size: 0.82rem; color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="helpModalTitle">Portal Guide</h3>
+        <button type="button" class="btn-outline" onclick="closeModal()">Close</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
+        1. All tabs and forms work immediately in <strong>Demo Mode</strong> and save changes locally in your browser.
       </p>
-      <div class="meta-bar">
-        <div class="meta-item"><strong>Currency:</strong> Tanzanian Shillings (TZS)</div>
-        <div class="meta-item"><strong>Timezone:</strong> Africa/Dar_es_Salaam</div>
-        <div class="meta-item"><strong>Isolation:</strong> Multi-Tenant Business Scoped</div>
-      </div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
+        2. When your Django backend is deployed online, click <strong>API &amp; Login</strong> to save your API URL and sign in with JWT.
+      </p>
+      <p style="font-size: 0.88rem; color: var(--muted);">
+        3. Pressing your phone's native <strong>Back</strong> button closes open popups cleanly.
+      </p>
     </div>
-  </section>
-
-  <section id="modules">
-    <div class="container">
-      <h2 class="section-title">Core ERP Modules</h2>
-      <p class="section-sub">Structured end-to-end workflows from stock intake to financial reporting and security.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="card-tag">Inventory &amp; WAC</div>
-          <h3>Stock &amp; Warehouse Control</h3>
-          <p>Products, categories, units, weighted average costing (WAC), permanent stock movement ledger, transfers, and adjustments.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">Sales &amp; Purchases</div>
-          <h3>Invoices, POs &amp; Credit</h3>
-          <p>Wholesale and retail pricing tiers, cash/bank/mobile money payments, credit tracking, returns, voids, and goods receiving.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">Finance &amp; Reports</div>
-          <h3>Expenses &amp; Profit &amp; Loss</h3>
-          <p>11 standard expense categories, approval workflows, receipt attachments, customer/supplier statements, and CSV/printable reports.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">Governance</div>
-          <h3>8 Roles &amp; Immutable Audit</h3>
-          <p>Configurable module permissions across 8 user roles, strict business data isolation, and non-deletable audit logs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <div class="container">
-      <h2 class="section-title">Technology Stack</h2>
-      <p class="section-sub">Separation of static frontend hosting on GitHub Pages and transactional API services.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="card-tag">Frontend</div>
-          <h3>Next.js · React · TypeScript</h3>
-          <p>App Router pages and Tailwind CSS interfaces designed for fast operations and clear reporting.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">Backend API</div>
-          <h3>Python · Django · DRF · JWT</h3>
-          <p>Transactional business logic, role permissions, statements, and reporting endpoints.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">Database &amp; Ops</div>
-          <h3>PostgreSQL · Docker · Git</h3>
-          <p>Relational data integrity, atomic stock updates, and environment-driven deployment.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="api-link">
-    <div class="container">
-      <div class="api-box">
-        <h2 class="section-title">Connect Live Backend API Endpoint</h2>
-        <p class="section-sub" style="margin-bottom: 0;">
-          GitHub Pages hosts static files. Save your hosted Django API base URL below (for example,
-          <code>https://your-api-domain.example.com/api/v1</code>) for your frontend environment reference.
-        </p>
-        <div class="api-controls">
-          <input
-            id="apiUrlInput"
-            type="url"
-            placeholder="https://your-backend-url/api/v1"
-            aria-label="Backend API URL"
-          />
-          <button id="saveApiBtn" type="button">Save Endpoint</button>
-        </div>
-        <p id="apiStatus" class="status-msg">No custom API endpoint saved yet.</p>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <footer>
-    <div class="container footer-inner">
-      <span>WholesalePro ERP · BinSalum Shoes Portal</span>
-      <span id="clockText">Africa/Dar_es_Salaam</span>
+    <div class="container footer-flex">
+      <span>WholesalePro ERP · Currency: TZS · Timezone: Africa/Dar_es_Salaam</span>
+      <span id="clockDisplay">Loading time...</span>
     </div>
   </footer>
 
   <script>
     (function () {
-      const STORAGE_KEY = "wholesalepro_api_url";
-      const input = document.getElementById("apiUrlInput");
-      const btn = document.getElementById("saveApiBtn");
-      const status = document.getElementById("apiStatus");
-      const clock = document.getElementById("clockText");
+      const DATA_KEY = "wholesalepro_demo_state_v1";
+      const API_KEY = "wholesalepro_api_url";
+      const TOKEN_KEY = "wholesalepro_jwt_token";
 
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        input.value = saved;
-        status.textContent = "Saved API URL: " + saved;
+      let activeTab = "overview";
+      let state = loadState();
+
+      function defaultState() {
+        return {
+          products: [
+            { id: 1, sku: "SKU-RICE-25", name: "Super Rice Bag (25kg)", stock: 45, minStock: 10, wac: 42000, wholesale: 48500, retail: 53000 },
+            { id: 2, sku: "SKU-OIL-20L", name: "Cooking Oil Jerrycan (20L)", stock: 8, minStock: 12, wac: 68000, wholesale: 76000, retail: 82000 },
+            { id: 3, sku: "SKU-SUG-50", name: "White Sugar Sack (50kg)", stock: 30, minStock: 8, wac: 115000, wholesale: 128000, retail: 138000 }
+          ],
+          sales: [
+            { id: 101, invoice: "INV-1001", date: "2026-12-08", customer: "Mtendeni Wholesale Shop", tier: "wholesale", total: 485000, paid: 300000, balance: 185000, cogs: 420000, status: "partial" },
+            { id: 102, invoice: "INV-1002", date: "2026-12-08", customer: "Zanzibar Traders", tier: "wholesale", total: 1280000, paid: 1280000, balance: 0, cogs: 1150000, status: "completed" }
+          ],
+          purchases: [
+            { id: 201, ref: "PO-501", date: "2026-12-07", supplier: "Kagera Agro Mills", total: 1890000, paid: 1000000, balance: 890000, status: "received" }
+          ],
+          expenses: [
+            { id: 301, ref: "EXP-201", date: "2026-12-08", category: "Transport & Logistics", payee: "Port Haulage", amount: 85000, status: "approved" },
+            { id: 302, ref: "EXP-202", date: "2026-12-08", category: "Utilities & Bills", payee: "ZECO / TANESCO", amount: 45000, status: "pending" }
+          ],
+          parties: [
+            { id: 401, type: "Customer", name: "Mtendeni Wholesale Shop", phone: "+255712000111", limit: 2000000, balance: 185000 },
+            { id: 402, type: "Supplier", name: "Kagera Agro Mills", phone: "+255754000222", limit: 5000000, balance: 890000 }
+          ],
+          auditLogs: [
+            { time: "2026-12-08 10:15", actor: "owner@business.co.tz", role: "business_owner", action: "SALE_CREATED", resource: "Sale #INV-1002" },
+            { time: "2026-12-08 09:05", actor: "warehouse@business.co.tz", role: "warehouse_staff", action: "GOODS_RECEIVED", resource: "Purchase #PO-501" }
+          ]
+        };
       }
 
-      btn.addEventListener("click", function () {
-        const val = input.value.trim();
-        if (!val) {
-          localStorage.removeItem(STORAGE_KEY);
-          status.textContent = "Cleared saved API endpoint.";
-          return;
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(DATA_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_e) {}
+        const fresh = defaultState();
+        saveState(fresh);
+        return fresh;
+      }
+
+      function saveState(next) {
+        state = next;
+        try {
+          localStorage.setItem(DATA_KEY, JSON.stringify(state));
+        } catch (_e) {}
+      }
+
+      window.resetDemoData = function () {
+        saveState(defaultState());
+        showFeedback("ok", "Demo data reset to clean sample records.");
+        renderAll();
+      };
+
+      function fmt(num) {
+        const n = Number(num) || 0;
+        return "TZS " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function showFeedback(type, msg) {
+        const el = document.getElementById("feedbackAlert");
+        el.className = "alert show " + (type === "ok" ? "alert-ok" : "alert-err");
+        el.textContent = msg;
+        clearTimeout(showFeedback._t);
+        showFeedback._t = setTimeout(() => {
+          el.className = "alert";
+        }, 4500);
+      }
+
+      function logAudit(action, resource) {
+        const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+        state.auditLogs.unshift({
+          time: now,
+          actor: "demo.admin@business.co.tz",
+          role: "business_owner",
+          action,
+          resource
+        });
+      }
+
+      /* Mobile-friendly modal history handling */
+      window.openModal = function (id) {
+        document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.classList.add("open");
+        if (id === "apiModal") {
+          document.getElementById("apiBaseInput").value = localStorage.getItem(API_KEY) || "";
+          const token = localStorage.getItem(TOKEN_KEY);
+          document.getElementById("apiModalStatus").textContent = token
+            ? "JWT token present in browser storage."
+            : "Currently running in local Demo Mode.";
         }
         try {
-          const parsed = new URL(val);
-          localStorage.setItem(STORAGE_KEY, parsed.toString().replace(/\/$/, ""));
-          status.textContent = "Saved API URL: " + localStorage.getItem(STORAGE_KEY);
-        } catch (_err) {
-          status.textContent = "Please enter a valid URL starting with http:// or https://.";
+          history.pushState({ modal: id }, "", "#modal");
+        } catch (_e) {}
+      };
+
+      window.closeModal = function (fromPopstate) {
+        document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+        if (!fromPopstate && location.hash === "#modal") {
+          try {
+            history.back();
+          } catch (_e) {}
+        }
+      };
+
+      window.addEventListener("popstate", function () {
+        const anyOpen = Array.from(document.querySelectorAll(".modal-backdrop")).some((m) => m.classList.contains("open"));
+        if (anyOpen) {
+          window.closeModal(true);
         }
       });
 
-      function updateClock() {
+      window.saveApiSettings = function () {
+        const raw = document.getElementById("apiBaseInput").value.trim();
+        const st = document.getElementById("apiModalStatus");
+        if (!raw) {
+          localStorage.removeItem(API_KEY);
+          st.textContent = "Cleared API URL.";
+          return;
+        }
+        try {
+          const clean = new URL(raw).toString().replace(/\/$/, "");
+          localStorage.setItem(API_KEY, clean);
+          st.textContent = "Saved API URL: " + clean;
+          showFeedback("ok", "Saved backend API endpoint.");
+        } catch (_e) {
+          st.textContent = "Enter a valid URL starting with http:// or https://";
+        }
+      };
+
+      window.attemptLiveLogin = async function () {
+        const base = localStorage.getItem(API_KEY);
+        const email = document.getElementById("loginEmailInput").value.trim();
+        const password = document.getElementById("loginPassInput").value;
+        const st = document.getElementById("apiModalStatus");
+        if (!base) {
+          st.textContent = "Save your Django API Base URL first.";
+          return;
+        }
+        if (!email || !password) {
+          st.textContent = "Enter email and password.";
+          return;
+        }
+        st.textContent = "Signing in...";
+        try {
+          const res = await fetch(base + "/auth/login/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          if (!res.ok) {
+            st.textContent = "Login failed (HTTP " + res.status + "). Check credentials or CORS.";
+            return;
+          }
+          const data = await res.json();
+          const token = data.access || data.token;
+          if (token) {
+            localStorage.setItem(TOKEN_KEY, token);
+            document.getElementById("modeBadge").textContent = "Live JWT";
+            st.textContent = "Authenticated successfully.";
+            showFeedback("ok", "Signed in against live API.");
+          } else {
+            st.textContent = "Login succeeded but no token field returned.";
+          }
+        } catch (_e) {
+          st.textContent = "Network/CORS error reaching backend API.";
+        }
+      };
+
+      window.enableDemoMode = function () {
+        localStorage.removeItem(TOKEN_KEY);
+        document.getElementById("modeBadge").textContent = "Demo Mode";
+        document.getElementById("apiModalStatus").textContent = "Switched to local Demo Mode.";
+      };
+
+      window.switchTab = function (tab) {
+        activeTab = tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        renderWorkspace();
+      };
+
+      function computeMetrics() {
+        const grossSales = state.sales.reduce((s, r) => s + Number(r.total || 0), 0);
+        const cogs = state.sales.reduce((s, r) => s + Number(r.cogs || 0), 0);
+        const stockValue = state.products.reduce((s, p) => s + Number(p.stock || 0) * Number(p.wac || 0), 0);
+        const lowStockCount = state.products.filter((p) => Number(p.stock) <= Number(p.minStock)).length;
+        const approvedExpenses = state.expenses
+          .filter((e) => e.status === "approved")
+          .reduce((s, e) => s + Number(e.amount || 0), 0);
+        const netProfit = grossSales - cogs - approvedExpenses;
+        return { grossSales, cogs, stockValue, lowStockCount, approvedExpenses, netProfit };
+      }
+
+      function renderKpis() {
+        const m = computeMetrics();
+        document.getElementById("kpiSales").textContent = fmt(m.grossSales);
+        document.getElementById("kpiStock").textContent = fmt(m.stockValue);
+        document.getElementById("kpiLowStock").textContent = m.lowStockCount + " low-stock item(s)";
+        document.getElementById("kpiExpenses").textContent = fmt(m.approvedExpenses);
+        document.getElementById("kpiNet").textContent = fmt(m.netProfit);
+      }
+
+      /* Interactive Actions */
+      window.addProductAction = function (e) {
+        e.preventDefault();
+        const sku = document.getElementById("pSku").value.trim();
+        const name = document.getElementById("pName").value.trim();
+        const stock = Number(document.getElementById("pStock").value);
+        const minStock = Number(document.getElementById("pMin").value);
+        const wac = Number(document.getElementById("pWac").value);
+        const wholesale = Number(document.getElementById("pWholesale").value);
+        const retail = Number(document.getElementById("pRetail").value);
+        if (!sku || !name) return;
+
+        state.products.push({
+          id: Date.now(),
+          sku,
+          name,
+          stock,
+          minStock,
+          wac,
+          wholesale,
+          retail
+        });
+        logAudit("PRODUCT_ADDED", "Product #" + sku);
+        saveState(state);
+        showFeedback("ok", "Product " + name + " added to inventory.");
+        renderAll();
+      };
+
+      window.createSaleAction = function (e) {
+        e.preventDefault();
+        const prodId = Number(document.getElementById("sProduct").value);
+        const qty = Number(document.getElementById("sQty").value);
+        const tier = document.getElementById("sTier").value;
+        const customer = document.getElementById("sCustomer").value.trim() || "Walk-in Customer";
+        const paid = Number(document.getElementById("sPaid").value || 0);
+
+        const prod = state.products.find((p) => p.id === prodId);
+        if (!prod || qty <= 0) return;
+        if (qty > prod.stock) {
+          showFeedback("err", "Insufficient stock for " + prod.name + " (available: " + prod.stock + ").");
+          return;
+        }
+
+        const unitPrice = tier === "wholesale" ? prod.wholesale : prod.retail;
+        const total = qty * unitPrice;
+        const cogs = qty * prod.wac;
+        const balance = Math.max(0, total - paid);
+        const status = balance <= 0 ? "completed" : "partial";
+        const invoice = "INV-" + String(Date.now()).slice(-5);
+
+        prod.stock = Number((prod.stock - qty).toFixed(2));
+        state.sales.unshift({
+          id: Date.now(),
+          invoice,
+          date: new Date().toISOString().slice(0, 10),
+          customer,
+          tier,
+          total,
+          paid,
+          balance,
+          cogs,
+          status
+        });
+        logAudit("SALE_CREATED", "Sale #" + invoice);
+        saveState(state);
+        showFeedback("ok", "Invoice " + invoice + " recorded; stock deducted.");
+        renderAll();
+      };
+
+      window.createPurchaseAction = function (e) {
+        e.preventDefault();
+        const prodId = Number(document.getElementById("poProduct").value);
+        const qty = Number(document.getElementById("poQty").value);
+        const cost = Number(document.getElementById("poCost").value);
+        const supplier = document.getElementById("poSupplier").value.trim() || "Wholesale Supplier";
+        const paid = Number(document.getElementById("poPaid").value || 0);
+
+        const prod = state.products.find((p) => p.id === prodId);
+        if (!prod || qty <= 0) return;
+
+        const oldVal = prod.stock * prod.wac;
+        const newVal = qty * cost;
+        const nextStock = prod.stock + qty;
+        prod.wac = nextStock > 0 ? Number(((oldVal + newVal) / nextStock).toFixed(2)) : cost;
+        prod.stock = Number(nextStock.toFixed(2));
+
+        const total = qty * cost;
+        const ref = "PO-" + String(Date.now()).slice(-5);
+        state.purchases.unshift({
+          id: Date.now(),
+          ref,
+          date: new Date().toISOString().slice(0, 10),
+          supplier,
+          total,
+          paid,
+          balance: Math.max(0, total - paid),
+          status: "received"
+        });
+        logAudit("GOODS_RECEIVED", "Purchase #" + ref);
+        saveState(state);
+        showFeedback("ok", "Purchase " + ref + " received; stock and WAC updated.");
+        renderAll();
+      };
+
+      window.createExpenseAction = function (e) {
+        e.preventDefault();
+        const category = document.getElementById("eCat").value;
+        const payee = document.getElementById("ePayee").value.trim() || "Vendor";
+        const amount = Number(document.getElementById("eAmount").value);
+        const status = document.getElementById("eStatus").value;
+        if (amount <= 0) return;
+
+        const ref = "EXP-" + String(Date.now()).slice(-5);
+        state.expenses.unshift({
+          id: Date.now(),
+          ref,
+          date: new Date().toISOString().slice(0, 10),
+          category,
+          payee,
+          amount,
+          status
+        });
+        logAudit("EXPENSE_RECORDED", "Expense #" + ref);
+        saveState(state);
+        showFeedback("ok", "Expense " + ref + " saved.");
+        renderAll();
+      };
+
+      window.approveExpense = function (id) {
+        const exp = state.expenses.find((x) => x.id === id);
+        if (!exp) return;
+        exp.status = "approved";
+        logAudit("EXPENSE_APPROVED", "Expense #" + exp.ref);
+        saveState(state);
+        showFeedback("ok", exp.ref + " approved.");
+        renderAll();
+      };
+
+      window.addPartyAction = function (e) {
+        e.preventDefault();
+        const type = document.getElementById("ptType").value;
+        const name = document.getElementById("ptName").value.trim();
+        const phone = document.getElementById("ptPhone").value.trim();
+        const limit = Number(document.getElementById("ptLimit").value || 0);
+        const balance = Number(document.getElementById("ptBalance").value || 0);
+        if (!name) return;
+
+        state.parties.push({ id: Date.now(), type, name, phone, limit, balance });
+        logAudit("PARTY_ADDED", type + " #" + name);
+        saveState(state);
+        showFeedback("ok", type + " " + name + " added.");
+        renderAll();
+      };
+
+      function renderWorkspace() {
+        const ws = document.getElementById("workspace");
+        const m = computeMetrics();
+
+        if (activeTab === "overview") {
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>System Overview</h2>
+                <p>Quick jump into any workflow or inspect recent sales and audit events.</p>
+              </div>
+              <div class="top-actions">
+                <button type="button" class="btn-soft" onclick="switchTab('inventory')">Manage Stock</button>
+                <button type="button" class="btn-soft" onclick="switchTab('purchases')">New Purchase</button>
+                <button type="button" class="btn-soft" onclick="switchTab('reports')">View P&amp;L</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="sub-card">
+                <h3>Recent Invoices</h3>
+                <table>
+                  <thead><tr><th>Invoice</th><th>Customer</th><th class="right">Total</th><th>Status</th></tr></thead>
+                  <tbody>
+                    ${state.sales.slice(0, 5).map((s) => `
+                      <tr>
+                        <td><strong>${s.invoice}</strong></td>
+                        <td>${s.customer}</td>
+                        <td class="right">${fmt(s.total)}</td>
+                        <td><span class="pill-status ${s.status === "completed" ? "st-ok" : "st-warn"}">${s.status}</span></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div class="sub-card">
+                <h3>Recent Audit Trail</h3>
+                <table>
+                  <thead><tr><th>Time</th><th>Action</th><th>Resource</th></tr></thead>
+                  <tbody>
+                    ${state.auditLogs.slice(0, 5).map((l) => `
+                      <tr>
+                        <td>${l.time}</td>
+                        <td><strong>${l.action}</strong></td>
+                        <td>${l.resource}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "inventory") {
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Inventory &amp; Weighted Average Cost (WAC)</h2>
+                <p>Add products and monitor stock levels, low-stock alerts, and valuation.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <form class="sub-card" onsubmit="addProductAction(event)">
+                <h3>Add Product</h3>
+                <div class="form-row"><label>SKU Code</label><input id="pSku" required placeholder="SKU-TEA-10" /></div>
+                <div class="form-row"><label>Product Name</label><input id="pName" required placeholder="Green Tea Carton" /></div>
+                <div class="form-row"><label>Opening Stock</label><input id="pStock" type="number" step="0.01" required value="20" /></div>
+                <div class="form-row"><label>Low Stock Alert Level</label><input id="pMin" type="number" step="0.01" required value="5" /></div>
+                <div class="form-row"><label>Unit Cost / WAC (TZS)</label><input id="pWac" type="number" step="0.01" required value="35000" /></div>
+                <div class="form-row"><label>Wholesale Price (TZS)</label><input id="pWholesale" type="number" step="0.01" required value="40000" /></div>
+                <div class="form-row"><label>Retail Price (TZS)</label><input id="pRetail" type="number" step="0.01" required value="44000" /></div>
+                <button type="submit" class="btn-primary">Save Product</button>
+              </form>
+              <div class="sub-card" style="overflow-x:auto;">
+                <h3>Products &amp; Stock Balances</h3>
+                <table>
+                  <thead><tr><th>Product</th><th class="right">Stock</th><th class="right">WAC</th><th class="right">Wholesale</th></tr></thead>
+                  <tbody>
+                    ${state.products.map((p) => {
+                      const low = Number(p.stock) <= Number(p.minStock);
+                      return `
+                        <tr>
+                          <td>
+                            <strong>${p.name}</strong><br/>
+                            <span style="font-size:0.75rem;color:var(--muted);">${p.sku}</span>
+                            ${low ? '<span class="pill-status st-bad">Low</span>' : ""}
+                          </td>
+                          <td class="right"><strong>${p.stock}</strong></td>
+                          <td class="right">${fmt(p.wac)}</td>
+                          <td class="right">${fmt(p.wholesale)}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "sales") {
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Sales Invoices &amp; Credit Tracking</h2>
+                <p>Post wholesale or retail invoices, deduct stock automatically, and track balances due.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <form class="sub-card" onsubmit="createSaleAction(event)">
+                <h3>New Sale Invoice</h3>
+                <div class="form-row">
+                  <label>Product</label>
+                  <select id="sProduct">
+                    ${state.products.map((p) => `<option value="${p.id}">${p.name} (Stock: ${p.stock})</option>`).join("")}
+                  </select>
+                </div>
+                <div class="form-row"><label>Quantity</label><input id="sQty" type="number" step="0.01" min="0.01" required value="2" /></div>
+                <div class="form-row">
+                  <label>Pricing Tier</label>
+                  <select id="sTier">
+                    <option value="wholesale">Wholesale</option>
+                    <option value="retail">Retail</option>
+                  </select>
+                </div>
+                <div class="form-row"><label>Customer Name</label><input id="sCustomer" placeholder="Walk-in Customer" /></div>
+                <div class="form-row"><label>Amount Paid Now (TZS)</label><input id="sPaid" type="number" step="0.01" min="0" value="0" /></div>
+                <button type="submit" class="btn-primary">Post Sale Invoice</button>
+              </form>
+              <div class="sub-card" style="overflow-x:auto;">
+                <h3>Sales Ledger</h3>
+                <table>
+                  <thead><tr><th>Invoice</th><th>Customer</th><th class="right">Total</th><th class="right">Balance Due</th></tr></thead>
+                  <tbody>
+                    ${state.sales.map((s) => `
+                      <tr>
+                        <td><strong>${s.invoice}</strong><br/><span style="font-size:0.74rem;color:var(--muted);">${s.date} · ${s.tier}</span></td>
+                        <td>${s.customer}</td>
+                        <td class="right">${fmt(s.total)}</td>
+                        <td class="right"><strong>${fmt(s.balance)}</strong></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "purchases") {
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Purchases &amp; Goods Receiving</h2>
+                <p>Receive stock from suppliers and recalculate Weighted Average Cost (WAC).</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <form class="sub-card" onsubmit="createPurchaseAction(event)">
+                <h3>Record Received Purchase</h3>
+                <div class="form-row">
+                  <label>Product</label>
+                  <select id="poProduct">
+                    ${state.products.map((p) => `<option value="${p.id}">${p.name}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="form-row"><label>Quantity Received</label><input id="poQty" type="number" step="0.01" min="0.01" required value="10" /></div>
+                <div class="form-row"><label>Unit Cost (TZS)</label><input id="poCost" type="number" step="0.01" min="0" required value="41000" /></div>
+                <div class="form-row"><label>Supplier Name</label><input id="poSupplier" placeholder="Supplier Name" /></div>
+                <div class="form-row"><label>Paid Now (TZS)</label><input id="poPaid" type="number" step="0.01" min="0" value="0" /></div>
+                <button type="submit" class="btn-primary">Receive Stock</button>
+              </form>
+              <div class="sub-card" style="overflow-x:auto;">
+                <h3>Purchase Orders</h3>
+                <table>
+                  <thead><tr><th>PO Ref</th><th>Supplier</th><th class="right">Total</th><th class="right">Payable</th></tr></thead>
+                  <tbody>
+                    ${state.purchases.map((p) => `
+                      <tr>
+                        <td><strong>${p.ref}</strong><br/><span style="font-size:0.74rem;color:var(--muted);">${p.date}</span></td>
+                        <td>${p.supplier}</td>
+                        <td class="right">${fmt(p.total)}</td>
+                        <td class="right"><strong>${fmt(p.balance)}</strong></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "expenses") {
+          const cats = [
+            "Rent & Warehouse Lease", "Salaries & Wages", "Transport & Logistics",
+            "Utilities & Bills", "Packaging & Supplies", "Maintenance & Repairs",
+            "Marketing & Promotion", "Licenses, Taxes & Fees", "Insurance",
+            "Security & Cleaning", "Miscellaneous Expenses"
+          ];
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Expenses &amp; Approvals</h2>
+                <p>Log operating expenses across 11 categories and approve pending items.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <form class="sub-card" onsubmit="createExpenseAction(event)">
+                <h3>Record Expense</h3>
+                <div class="form-row">
+                  <label>Category</label>
+                  <select id="eCat">${cats.map((c) => `<option value="${c}">${c}</option>`).join("")}</select>
+                </div>
+                <div class="form-row"><label>Payee</label><input id="ePayee" required placeholder="Payee / Vendor" /></div>
+                <div class="form-row"><label>Amount (TZS)</label><input id="eAmount" type="number" step="0.01" min="0.01" required value="25000" /></div>
+                <div class="form-row">
+                  <label>Approval Status</label>
+                  <select id="eStatus">
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending Approval</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Expense</button>
+              </form>
+              <div class="sub-card" style="overflow-x:auto;">
+                <h3>Expenses List</h3>
+                <table>
+                  <thead><tr><th>Ref</th><th>Category &amp; Payee</th><th class="right">Amount</th><th>Action</th></tr></thead>
+                  <tbody>
+                    ${state.expenses.map((e) => `
+                      <tr>
+                        <td><strong>${e.ref}</strong></td>
+                        <td>${e.category}<br/><span style="font-size:0.74rem;color:var(--muted);">${e.payee}</span></td>
+                        <td class="right"><strong>${fmt(e.amount)}</strong></td>
+                        <td>
+                          ${e.status === "approved"
+                            ? '<span class="pill-status st-ok">Approved</span>'
+                            : `<button type="button" class="btn-soft" onclick="approveExpense(${e.id})">Approve</button>`}
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "parties") {
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Customers &amp; Suppliers</h2>
+                <p>Manage credit limits, customer receivables, and supplier payables.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <form class="sub-card" onsubmit="addPartyAction(event)">
+                <h3>Add Customer / Supplier</h3>
+                <div class="form-row">
+                  <label>Party Type</label>
+                  <select id="ptType"><option value="Customer">Customer</option><option value="Supplier">Supplier</option></select>
+                </div>
+                <div class="form-row"><label>Name</label><input id="ptName" required placeholder="Business or Person Name" /></div>
+                <div class="form-row"><label>Phone</label><input id="ptPhone" placeholder="+255..." /></div>
+                <div class="form-row"><label>Credit Limit (TZS)</label><input id="ptLimit" type="number" step="0.01" value="1000000" /></div>
+                <div class="form-row"><label>Opening Balance (TZS)</label><input id="ptBalance" type="number" step="0.01" value="0" /></div>
+                <button type="submit" class="btn-primary">Save Party</button>
+              </form>
+              <div class="sub-card" style="overflow-x:auto;">
+                <h3>Directory &amp; Balances</h3>
+                <table>
+                  <thead><tr><th>Type</th><th>Name</th><th class="right">Credit Limit</th><th class="right">Balance</th></tr></thead>
+                  <tbody>
+                    ${state.parties.map((pt) => `
+                      <tr>
+                        <td><span class="badge">${pt.type}</span></td>
+                        <td><strong>${pt.name}</strong><br/><span style="font-size:0.74rem;color:var(--muted);">${pt.phone || "-"}</span></td>
+                        <td class="right">${fmt(pt.limit)}</td>
+                        <td class="right"><strong>${fmt(pt.balance)}</strong></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "reports") {
+          const grossProfit = m.grossSales - m.cogs;
+          ws.innerHTML = `
+            <div class="panel-head">
+              <div>
+                <h2>Profit &amp; Loss Summary</h2>
+                <p>Calculated from sales revenue, item cost of goods sold (COGS), and approved expenses.</p>
+              </div>
+              <button type="button" class="btn-outline" onclick="window.print()">Print Report</button>
+            </div>
+            <div class="sub-card">
+              <table>
+                <tbody>
+                  <tr><td><strong>Gross Sales Revenue</strong></td><td class="right"><strong>${fmt(m.grossSales)}</strong></td></tr>
+                  <tr><td>Less: Cost of Goods Sold (COGS)</td><td class="right">-${fmt(m.cogs)}</td></tr>
+                  <tr><td><strong>Gross Profit</strong></td><td class="right"><strong>${fmt(grossProfit)}</strong></td></tr>
+                  <tr><td>Less: Approved Operating Expenses</td><td class="right">-${fmt(m.approvedExpenses)}</td></tr>
+                  <tr><td><strong>Net Profit</strong></td><td class="right"><strong>${fmt(m.netProfit)}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        /* security tab */
+        ws.innerHTML = `
+          <div class="panel-head">
+            <div>
+              <h2>Security, Roles &amp; Audit Trail</h2>
+              <p>8 role tiers supported: Super Admin, Business Owner, Branch Manager, Sales Rep, Warehouse Staff, Accountant, Auditor, Cashier.</p>
+            </div>
+          </div>
+          <div class="sub-card" style="overflow-x:auto;">
+            <h3>Recent Audit Events</h3>
+            <table>
+              <thead><tr><th>Timestamp</th><th>Actor</th><th>Role</th><th>Action</th><th>Resource</th></tr></thead>
+              <tbody>
+                ${state.auditLogs.map((l) => `
+                  <tr>
+                    <td>${l.time}</td>
+                    <td>${l.actor}</td>
+                    <td>${l.role}</td>
+                    <td><strong>${l.action}</strong></td>
+                    <td>${l.resource}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderKpis();
+        renderWorkspace();
+      }
+
+      function tickClock() {
         try {
           const now = new Date().toLocaleString("en-GB", {
             timeZone: "Africa/Dar_es_Salaam",
             dateStyle: "medium",
             timeStyle: "medium"
           });
-          clock.textContent = "Dar es Salaam Time (EAT): " + now;
-        } catch (_err) {
-          clock.textContent = "Timezone: Africa/Dar_es_Salaam";
+          document.getElementById("clockDisplay").textContent = "Dar es Salaam (EAT): " + now;
+        } catch (_e) {
+          document.getElementById("clockDisplay").textContent = "Timezone: Africa/Dar_es_Salaam";
         }
       }
 
-      updateClock();
-      setInterval(updateClock, 1000);
+      if (localStorage.getItem(TOKEN_KEY)) {
+        document.getElementById("modeBadge").textContent = "Live JWT";
+      }
+
+      renderAll();
+      tickClock();
+      setInterval(tickClock, 1000);
     })();
   </script>
 </body>
